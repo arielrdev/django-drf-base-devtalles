@@ -4,6 +4,8 @@ from .serializers import TaskSerializer
 from rest_framework.response import Response
 from rest_framework import status
 from django.shortcuts import get_object_or_404
+from rest_framework.pagination import PageNumberPagination
+from django.conf import settings
 
 #Ruta 1
 class TaskListCreateAPIView(APIView):
@@ -14,8 +16,15 @@ class TaskListCreateAPIView(APIView):
         completed = request.query_params.get("completed")
         if completed in ("true", "false"):
             query_set = query_set.filter(completed=(completed=="true"))
-        serializer = TaskSerializer(query_set, many=True)
-        return Response(serializer.data)
+        
+        #Páginador
+        paginator = PageNumberPagination()
+        paginator.page_size = settings.REST_FRAMEWORK["PAGE_SIZE"]
+        page = paginator.paginate_queryset(query_set, request)
+
+        serializer = TaskSerializer(page, many=True)
+        return paginator.get_paginated_response(serializer.data)
+    
 
     def post(self, request):
         serializer = TaskSerializer(data=request.data)
