@@ -9,7 +9,11 @@ from django.shortcuts import get_object_or_404
 class TaskListCreateAPIView(APIView):
 
     def get(self, request):
-        query_set = Task.objects.all().order_by("created_at")
+        query_set = Task.objects.all().order_by("-created_at")
+        # Aceptar query params para filtrar /tasks?completed=true
+        completed = request.query_params.get("completed")
+        if completed in ("true", "false"):
+            query_set = query_set.filter(completed=(completed=="true"))
         serializer = TaskSerializer(query_set, many=True)
         return Response(serializer.data)
 
