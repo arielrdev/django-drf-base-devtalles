@@ -1,7 +1,8 @@
 from django.urls import path
-from .views import TaskListCreateAPIView
+from .views import TaskListCreateAPIView, TaskRetrieveUpdateDeleteAPIView
 
 
 urlpatterns = [
-    path("tasks/", TaskListCreateAPIView.as_view(), name="task_list_create"),
+    path("tasks/", TaskListCreateAPIView.as_view(), name="task-list-create"),
+    path("tasks/<int:pk>/", TaskRetrieveUpdateDeleteAPIView.as_view(), name="task-rud"),
 ]
