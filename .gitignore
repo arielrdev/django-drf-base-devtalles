@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Entornos virtuales (AQUÍ ESTÁ TU CARPETA venv)
+venv/
+env/
+ENV/
+
+# Variables de entorno
+.env
+
+# Django
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Archivos multimedia y estáticos
+media/
+staticfiles/
+
+# IDEs y Editores de código
+.vscode/
+.idea/
+*.swp
+*.swo
